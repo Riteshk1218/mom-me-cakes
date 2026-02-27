@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mom & Me — Artisan Cake Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rose:#c94070;--rose-light:#f7c5d5;--rose-pale:#fff5f7;
+  --cream:#fffaf8;--dark:#2a1520;
+  --ff-display:'Playfair Display',serif;--ff-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-body);color:var(--dark);background:var(--cream);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 6vw;
+  background:rgba(255,250,248,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rose-light);transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 4px 24px rgba(201,64,112,.1)}
+.nav-logo{font-family:var(--ff-display);font-size:1.5rem;color:var(--rose);font-style:italic}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--dark);font-size:.9rem;letter-spacing:.04em;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--rose);transition:width .25s}
+.nav-links a:hover{color:var(--rose)}
+.nav-links a:hover::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--rose);border-radius:2px;transition:.3s}
+
+/* ── HERO ── */
+#home{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:100px 6vw 60px;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,#fde8ee 0%,var(--cream) 70%);
+  position:relative;overflow:hidden;
+}
+#home::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f7c5d5' fill-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-block;background:var(--rose-light);color:var(--rose);
+  font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 18px;border-radius:50px;margin-bottom:1.5rem;
+  animation:fadeUp .8s ease both;
+}
+.hero-title{
+  font-family:var(--ff-display);font-size:clamp(2.8rem,7vw,5.5rem);
+  line-height:1.08;color:var(--dark);margin-bottom:1rem;
+  animation:fadeUp .8s .1s ease both;
+}
+.hero-title span{color:var(--rose);font-style:italic}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.2rem);color:#7a5060;max-width:500px;
+  margin:0 auto 2.5rem;line-height:1.7;font-weight:300;
+  animation:fadeUp .8s .2s ease both;
+}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s .3s ease both}
+.btn{
+  padding:14px 32px;border-radius:50px;font-size:.9rem;letter-spacing:.06em;
+  text-transform:uppercase;text-decoration:none;font-weight:500;transition:.25s;
+  cursor:pointer;border:none;font-family:var(--ff-body);display:inline-block;
+}
+.btn-primary{background:var(--rose);color:#fff;box-shadow:0 8px 24px rgba(201,64,112,.35)}
+.btn-primary:hover{background:#a83360;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--rose);border:1.5px solid var(--rose)}
+.btn-outline:hover{background:var(--rose-light)}
+.btn-white{background:#fff;color:var(--rose);font-weight:600}
+.btn-white:hover{background:#fde8ee;transform:translateY(-2px)}
+.hero-deco{
+  position:absolute;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,#fde8ee,transparent 70%);
+  pointer-events:none;animation:pulse 4s ease-in-out infinite;
+}
+.hero-deco.left{left:-100px;top:20%}
+.hero-deco.right{right:-80px;bottom:10%}
+
+/* ── SECTION SHARED ── */
+section{padding:90px 6vw}
+.section-tag{display:inline-block;color:var(--rose);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.8rem;font-weight:500}
+.section-title{font-family:var(--ff-display);font-size:clamp(2rem,4vw,3rem);margin-bottom:.5rem}
+.section-line{width:48px;height:3px;background:var(--rose);border-radius:2px;margin-bottom:3rem}
+
+/* ── MENU ── */
+#menu{background:var(--rose-pale)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2rem}
+.cake-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(201,64,112,.08);transition:transform .3s,box-shadow .3s}
+.cake-card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(201,64,112,.18)}
+.cake-img{width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,#fde8ee,#f7c5d5)}
+.cake-body{padding:1.4rem}
+.cake-name{font-family:var(--ff-display);font-size:1.2rem;margin-bottom:.4rem}
+.cake-desc{font-size:.88rem;color:#8a6070;line-height:1.6;margin-bottom:1rem}
+.cake-price{font-size:1.1rem;font-weight:700;color:var(--rose);background:var(--rose-pale);padding:4px 14px;border-radius:50px;display:inline-block}
+
+/* ── CLASSES ── */
+#classes{background:var(--cream)}
+.classes-intro{max-width:620px;margin-bottom:3.5rem}
+.classes-intro p{color:#7a5060;line-height:1.8;font-size:.97rem}
+.classes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem;margin-bottom:3.5rem}
+.class-card{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 4px 20px rgba(201,64,112,.08);transition:transform .3s,box-shadow .3s}
+.class-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(201,64,112,.16)}
+.class-header{padding:2rem 2rem 1.4rem;background:linear-gradient(135deg,#fde8ee,#f7c5d5);position:relative}
+.class-emoji{font-size:2.8rem;margin-bottom:.6rem;display:block}
+.class-level{position:absolute;top:1rem;right:1rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:var(--rose);color:#fff;padding:3px 12px;border-radius:50px}
+.class-title{font-family:var(--ff-display);font-size:1.25rem;color:var(--dark)}
+.class-body{padding:1.4rem}
+.class-meta{display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.class-meta span{font-size:.82rem;color:#8a6070}
+.class-desc{font-size:.88rem;color:#8a6070;line-height:1.65;margin-bottom:1.2rem}
+.class-fee{font-size:1.05rem;font-weight:700;color:var(--rose);background:var(--rose-pale);padding:5px 16px;border-radius:50px;display:inline-block}
+.classes-banner{background:linear-gradient(135deg,var(--rose) 0%,#a83360 100%);border-radius:24px;padding:3rem;text-align:center;color:#fff}
+.classes-banner h3{font-family:var(--ff-display);font-size:2rem;margin-bottom:.8rem}
+.classes-banner p{opacity:.85;margin-bottom:1.8rem;font-size:.97rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+
+/* ── ABOUT ── */
+#about{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.about-visual{border-radius:24px;background:linear-gradient(135deg,#fde8ee 0%,#f7c5d5 50%,#e8c0d0 100%);height:420px;display:flex;align-items:center;justify-content:center;font-size:7rem;position:relative}
+.about-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(201,64,112,.15));border-radius:24px}
+.about-text .section-line{margin-bottom:1.5rem}
+.about-text p{color:#6a4050;line-height:1.9;margin-bottom:1.2rem;font-size:.97rem}
+.stat-row{display:flex;gap:1.5rem;margin-top:2rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-family:var(--ff-display);font-size:2.2rem;color:var(--rose)}
+.stat-label{font-size:.78rem;color:#8a6070;text-transform:uppercase;letter-spacing:.08em}
+
+/* ── CONTACT ── */
+#contact{background:var(--rose-pale)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:4vw;align-items:start;max-width:960px}
+.contact-info h3{font-family:var(--ff-display);font-size:1.6rem;margin-bottom:1rem}
+.contact-info p{color:#7a5060;line-height:1.8;margin-bottom:1.5rem;font-size:.95rem}
+.info-item{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;font-size:.92rem;color:#6a4050}
+.info-icon{font-size:1.2rem}
+.form-card{background:#fff;border-radius:24px;padding:2.5rem;box-shadow:0 8px 32px rgba(201,64,112,.1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1.2rem}
+label{display:block;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);margin-bottom:.5rem;font-weight:500}
+input,select,textarea{
+  width:100%;padding:12px 16px;border:1.5px solid #f0d0da;border-radius:10px;
+  font-family:var(--ff-body);font-size:.95rem;color:var(--dark);background:#fff;
+  outline:none;transition:border-color .2s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--rose)}
+textarea{resize:vertical;min-height:110px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c94070' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}
+.form-submit{width:100%;padding:15px;margin-top:.5rem}
+.form-msg{margin-top:1rem;padding:12px 16px;border-radius:10px;font-size:.9rem;display:none}
+.form-msg.success{display:block;background:#e8f5e9;color:#2e7d32}
+.form-msg.error{display:block;background:#fde8ee;color:var(--rose)}
+
+/* ── WHATSAPP ── */
+.wa-btn{
+  position:fixed;bottom:28px;right:28px;z-index:200;
+  width:58px;height:58px;border-radius:50%;background:#25d366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(37,211,102,.4);text-decoration:none;
+  transition:transform .25s,box-shadow .25s;
+}
+.wa-btn:hover{transform:scale(1.12);box-shadow:0 10px 32px rgba(37,211,102,.5)}
+.wa-btn svg{width:30px;height:30px;fill:#fff}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:2.5rem 6vw;background:#2a1520;color:rgba(255,255,255,.5);font-size:.85rem}
+footer strong{color:var(--rose-light)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;inset:0;top:65px;background:var(--cream);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;font-size:1.2rem;z-index:99}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  #about{grid-template-columns:1fr}
+  .about-visual{height:240px}
+  .contact-wrap{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .classes-banner{padding:2rem 1.5rem}
+  .classes-banner h3{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <span class="nav-logo">Mom &amp; Me</span>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-deco left"></div>
+  <div class="hero-deco right"></div>
+  <div>
+    <div class="hero-badge">✨ Handcrafted with Love</div>
+    <h1 class="hero-title">Cakes that taste like<br><span>a warm hug</span></h1>
+    <p class="hero-sub">Custom celebration cakes, cupcakes & desserts — plus hands-on baking classes — crafted fresh in our little home studio in Maharashtra.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">See Our Cakes</a>
+      <a href="#classes" class="btn btn-outline">Our Classes</a>
+      <a href="#contact" class="btn btn-outline">Order Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="reveal">
+    <div class="section-tag">Our Specialties</div>
+    <h2 class="section-title">The Cake Menu</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="menu-grid reveal">
+    <div class="cake-card">
+      <div class="cake-img">🎂</div>
+      <div class="cake-body">
+        <div class="cake-name">Classic Vanilla Dream</div>
+        <p class="cake-desc">Light vanilla sponge with whipped cream and fresh berries. A timeless favourite.</p>
+        <span class="cake-price">₹850</span>
+      </div>
+    </div>
+    <div class="cake-card">
+      <div class="cake-img">🍫</div>
+      <div class="cake-body">
+        <div class="cake-name">Chocolate Indulgence</div>
+        <p class="cake-desc">Rich Belgian chocolate layers with ganache drip and chocolate curls.</p>
+        <span class="cake-price">₹950</span>
+      </div>
+    </div>
+    <div class="cake-card">
+      <div class="cake-img">🌸</div>
+      <div class="cake-body">
+        <div class="cake-name">Rose Petal Bliss</div>
+        <p class="cake-desc">Delicate rose-flavoured sponge with rose buttercream and dried petals.</p>
+        <span class="cake-price">₹1,050</span>
+      </div>
+    </div>
+    <div class="cake-card">
+      <div class="cake-img">🍓</div>
+      <div class="cake-body">
+        <div class="cake-name">Strawberry Cloud</div>
+        <p class="cake-desc">Fresh strawberry compote between fluffy layers of cream sponge.</p>
+        <span class="cake-price">₹900</span>
+      </div>
+    </div>
+    <div class="cake-card">
+      <div class="cake-img">🧁</div>
+      <div class="cake-body">
+        <div class="cake-name">Cupcake Assortment</div>
+        <p class="cake-desc">Box of 12 handcrafted cupcakes — mix of vanilla, choco & red velvet.</p>
+        <span class="cake-price">₹600</span>
+      </div>
+    </div>
+    <div class="cake-card">
+      <div class="cake-img">🎨</div>
+      <div class="cake-body">
+        <div class="cake-name">Custom Celebration Cake</div>
+        <p class="cake-desc">Fully personalised cake for birthdays, anniversaries — designed just for you!</p>
+        <span class="cake-price">From ₹1,200</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES -->
+<section id="classes">
+  <div class="reveal">
+    <div class="section-tag">Learn With Us</div>
+    <h2 class="section-title">Cake Making Classes</h2>
+    <div class="section-line"></div>
+    <div class="classes-intro">
+      <p>Always dreamed of baking gorgeous cakes? Join our cosy hands-on classes led by our expert bakers. Whether you're a complete beginner or looking to level up your skills, we have a class for you — small batches, big fun! All materials, apron, recipe card, and take-home treats included.</p>
+    </div>
+  </div>
+  <div class="classes-grid reveal">
+    <div class="class-card">
+      <div class="class-header">
+        <span class="class-emoji">🌱</span>
+        <span class="class-level">Beginner</span>
+        <div class="class-title">Baking Basics</div>
+      </div>
+      <div class="class-body">
+        <div class="class-meta">
+          <span>⏱ 3 Hours</span>
+          <span>👥 Max 8</span>
+          <span>📅 Every Saturday</span>
+        </div>
+        <p class="class-desc">Learn the fundamentals — mixing, baking, and frosting your first vanilla sponge. Perfect for absolute beginners. All materials provided!</p>
+        <span class="class-fee">₹799 / person</span>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-header">
+        <span class="class-emoji">🎨</span>
+        <span class="class-level">Intermediate</span>
+        <div class="class-title">Fondant & Decoration</div>
+      </div>
+      <div class="class-body">
+        <div class="class-meta">
+          <span>⏱ 4 Hours</span>
+          <span>👥 Max 6</span>
+          <span>📅 Every Sunday</span>
+        </div>
+        <p class="class-desc">Master fondant rolling, smoothing, and sculpting. Create flowers, figures, and stunning decorations that turn cakes into edible art.</p>
+        <span class="class-fee">₹1,199 / person</span>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-header">
+        <span class="class-emoji">🏆</span>
+        <span class="class-level">Advanced</span>
+        <div class="class-title">Tiered Wedding Cakes</div>
+      </div>
+      <div class="class-body">
+        <div class="class-meta">
+          <span>⏱ 6 Hours</span>
+          <span>👥 Max 4</span>
+          <span>📅 By Appointment</span>
+        </div>
+        <p class="class-desc">Build and stack elegant multi-tier cakes with professional finishing. Learn structural support, piping, and luxury decoration techniques.</p>
+        <span class="class-fee">₹1,999 / person</span>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-header">
+        <span class="class-emoji">🧁</span>
+        <span class="class-level">All Levels</span>
+        <div class="class-title">Cupcake Workshop</div>
+      </div>
+      <div class="class-body">
+        <div class="class-meta">
+          <span>⏱ 2 Hours</span>
+          <span>👥 Max 10</span>
+          <span>📅 Weekdays</span>
+        </div>
+        <p class="class-desc">A quick and fun session on baking perfect cupcakes and piping beautiful swirls. Great for kids' parties or team outings too!</p>
+        <span class="class-fee">₹599 / person</span>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-header">
+        <span class="class-emoji">🎂</span>
+        <span class="class-level">Kids Special</span>
+        <div class="class-title">Junior Bakers Club</div>
+      </div>
+      <div class="class-body">
+        <div class="class-meta">
+          <span>⏱ 2 Hours</span>
+          <span>👥 Ages 7–14</span>
+          <span>📅 Weekends</span>
+        </div>
+        <p class="class-desc">A magical baking adventure for little chefs! Kids bake, decorate, and take home their own creation. Safety-first, mess-friendly!</p>
+        <span class="class-fee">₹499 / child</span>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-header">
+        <span class="class-emoji">🎉</span>
+        <span class="class-level">Private</span>
+        <div class="class-title">Private Group Sessions</div>
+      </div>
+      <div class="class-body">
+        <div class="class-meta">
+          <span>⏱ Flexible</span>
+          <span>👥 Groups 5–15</span>
+          <span>📅 Any Day</span>
+        </div>
+        <p class="class-desc">Book an exclusive session for birthdays, kitty parties, or corporate team-building. Custom theme, menu, and schedule for your group.</p>
+        <span class="class-fee">From ₹4,999 / group</span>
+      </div>
+    </div>
+  </div>
+  <div class="classes-banner reveal">
+    <h3>Ready to Bake Something Amazing? 🎀</h3>
+    <p>All classes include ingredients, tools, apron, recipe card, and take-home treats. Book your spot today — batches fill up fast!</p>
+    <a href="#contact" class="btn btn-white">Book a Class Now</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">🎂</div>
+  <div class="about-text reveal">
+    <div class="section-tag">Our Story</div>
+    <h2 class="section-title">A Studio Built on Love</h2>
+    <div class="section-line"></div>
+    <p>What started as a mother-daughter baking tradition on lazy Sunday mornings has blossomed into a little cake studio full of warmth, creativity, and lots of butter.</p>
+    <p>Every cake is baked fresh to order using quality ingredients — no preservatives, no shortcuts. We believe a cake should tell a story, and we pour ours into every layer, swirl, and sprinkle.</p>
+    <p>We also run hands-on baking classes to share our love of baking with the community — from curious beginners to aspiring cake artists.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Customers</div></div>
+      <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years Baking</div></div>
+      <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Students Trained</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Made Fresh</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Order a Cake or Book a Class</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-wrap reveal">
+    <div class="contact-info">
+      <h3>We'd love to hear from you 🎀</h3>
+      <p>Fill in the form to place a cake order or book a class. We'll get back to you within 24 hours to confirm details and answer any questions.</p>
+      <div class="info-item"><span class="info-icon">📍</span> A/1308 ,Build.no.1    jankalyaan S. R. A Grih sanstha, shantinager
+S. V. Road (opp) S. V. P high school ,Dahisar (E) ,Mumbai 400068</div>
+      <div class="info-item"><span class="info-icon">📞</span> +91 81089 41622</div>
+      <div class="info-item"><span class="info-icon">✉️</span> gharat.yogesh111@gmail.com</div>
+      <div class="info-item"><span class="info-icon">🕐</span> 9am – 7pm daily</div>
+      <div class="info-item"><span class="info-icon">💬</span> WhatsApp orders welcome!</div>
+    </div>
+    <div class="form-card">
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="name" placeholder="Priya Sharma" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="priya@example.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Cake or Class?</label>
+          <select id="cake" required>
+            <option value="">— Select a cake or class —</option>
+            <optgroup label="🎂 Cakes">
+              <option>Classic Vanilla Dream – ₹850</option>
+              <option>Chocolate Indulgence – ₹950</option>
+              <option>Rose Petal Bliss – ₹1,050</option>
+              <option>Strawberry Cloud – ₹900</option>
+              <option>Cupcake Assortment – ₹600</option>
+              <option>Custom Celebration Cake – From ₹1,200</option>
+            </optgroup>
+            <optgroup label="🎓 Classes">
+              <option>Baking Basics (Beginner) – ₹799/person</option>
+              <option>Fondant & Decoration (Intermediate) – ₹1,199/person</option>
+              <option>Tiered Wedding Cakes (Advanced) – ₹1,999/person</option>
+              <option>Cupcake Workshop (All Levels) – ₹599/person</option>
+              <option>Junior Bakers Club (Kids 7–14) – ₹499/child</option>
+              <option>Private Group Session – From ₹4,999/group</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message / Special Requests</label>
+          <textarea id="message" placeholder="Date needed, number of people, occasion, flavour preferences, allergies…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">Send Message 🎂</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with 💕 by <strong>Mom &amp; Me Cake Studio</strong> A/1308 ,Build.no.1    jankalyaan S. R. A Grih sanstha, shantinager
+S. V. Road (opp) S. V. P high school ,Dahisar (E) ,Mumbai 400068</p>
+  <p style="margin-top:.5rem">© 2026 Mom &amp; Me · All rights reserved RITESH KONDEKAR kondekarritesh33@gmail.com</p>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a class="wa-btn"
+   href="https://wa.me/8108941622?text=Hi%20Mom%20%26%20Me!%20I'd%20love%20to%20enquire%20about%20a%20cake%20or%20class%20%F0%9F%8E%82"
+   target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.523 5.847L.057 23.886l6.198-1.625A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.012-1.373l-.36-.214-3.727.977.995-3.638-.235-.374A9.818 9.818 0 1112 21.818z"/>
+  </svg>
+</a>
+
+<script>
+// Nav scroll shadow
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30)
+})
+
+// Mobile hamburger menu
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open')
+}
+document.querySelectorAll('.nav-links a').forEach(a =>
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'))
+)
+
+// Scroll reveal animation
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target) }
+  })
+}, { threshold: .13 })
+document.querySelectorAll('.reveal').forEach(r => obs.observe(r))
+
+// Contact form → POST /contact (FastAPI backend)
+document.getElementById('contactForm').addEventListener('submit', async e => {
+  e.preventDefault()
+  const btn = e.target.querySelector('button')
+  const msg = document.getElementById('formMsg')
+  btn.textContent = 'Sending…'; btn.disabled = true
+
+  const payload = {
+    name:    document.getElementById('name').value,
+    email:   document.getElementById('email').value,
+    phone:   document.getElementById('phone').value,
+    cake:    document.getElementById('cake').value,
+    message: document.getElementById('message').value
+  }
+
+  try {
+    const res  = await fetch('/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    const data = await res.json()
+    if (res.ok) {
+      msg.className = 'form-msg success'
+      msg.textContent = '🎂 Thank you! We\'ll be in touch within 24 hours.'
+      e.target.reset()
+    } else {
+      throw new Error(data.detail || 'Something went wrong')
+    }
+  } catch (err) {
+    msg.className = 'form-msg error'
+    msg.textContent = 'Oops! ' + err.message
+  } finally {
+    btn.textContent = 'Send Message 🎂'
+    btn.disabled = false
+  }
+})
+</script>
+</body>
+</html>
